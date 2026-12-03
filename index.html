@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#d98b43">
+  <meta name="description" content="Survive the dunes in a 3D desert adventure.">
+  <title>Desert Survival — G0156</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="scene" aria-label="3D desert game scene"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Desert Survival home"><span class="brand-mark">◆</span> DESERT <b>SURVIVAL</b></a>
+      <div class="top-actions"><span id="level-label">LEVEL 1 / 7</span><button id="pause-button" class="icon-button" aria-label="Pause game">Ⅱ</button></div>
+    </header>
+    <section id="hud" class="hud hidden" aria-live="polite">
+      <div class="stat"><span>WATER</span><div class="meter"><i id="water-fill"></i></div><b id="water-value">100%</b></div>
+      <div class="stat"><span>BODY HEAT</span><div class="meter heat"><i id="heat-fill"></i></div><b id="heat-value">0%</b></div>
+      <div class="stat distance"><span>DISTANCE</span><b id="distance-value">0 m</b></div>
+      <div class="stat"><span>WATER DROPS</span><b id="drops-value">0</b></div>
+    </section>
+    <section id="overlay" class="overlay">
+      <div class="panel">
+        <p class="eyebrow">G0156 • SURVIVAL EXPEDITION</p>
+        <h1 id="overlay-title">THE LAST<br><em>OASIS</em></h1>
+        <p id="overlay-copy">The desert is unforgiving. Find water, keep cool in the shade, and make it to the oasis.</p>
+        <div id="instructions" class="instructions">
+          <div><kbd>A</kbd><kbd>D</kbd><span>Move left / right</span></div>
+          <div><kbd>SPACE</kbd><span>Jump over obstacles</span></div>
+          <div><kbd>SHIFT</kbd><span>Quick dash</span></div>
+          <div><kbd>P</kbd><span>Pause the expedition</span></div>
+        </div>
+        <button id="start-button" class="primary-button">START EXPEDITION <span>→</span></button>
+        <p class="small-note">7 LEVELS · COLLECT WATER · REACH THE OASIS</p>
+      </div>
+    </section>
+    <div class="touch-controls" aria-label="Touch controls">
+      <button data-action="left" aria-label="Move left">←</button>
+      <button data-action="jump" aria-label="Jump">↑</button>
+      <button data-action="right" aria-label="Move right">→</button>
+      <button data-action="dash" aria-label="Dash">⚡</button>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
