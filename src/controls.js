@@ -1,0 +1,4 @@
+export class Controls{
+ constructor(onAction){this.onAction=onAction;this.keys=new Set();window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' ','Shift'].includes(e.key))e.preventDefault();if(!this.keys.has(e.key)){this.keys.add(e.key);this.key(e.key,true);}});window.addEventListener('keyup',e=>{this.keys.delete(e.key);});document.querySelectorAll('[data-action]').forEach(b=>{const action=b.dataset.action;const start=e=>{e.preventDefault();this.onAction(action,true)};const end=e=>{e.preventDefault();this.onAction(action,false)};b.addEventListener('pointerdown',start);b.addEventListener('pointerup',end);b.addEventListener('pointerleave',end);});}
+ key(k){if(k==='a'||k==='ArrowLeft')this.onAction('left',true);if(k==='d'||k==='ArrowRight')this.onAction('right',true);if(k==='w'||k==='ArrowUp'||k===' ')this.onAction('jump',true);if(k==='Shift')this.onAction('dash',true);if(k==='p'||k==='Escape')this.onAction('pause',true);}
+}
